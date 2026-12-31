@@ -1,14 +1,193 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="영남대학교 법학도서관 길찾기와 인권자료실. 360도 현장 둘러보기와 공식 인권 자료를 제공합니다." />
-    <title>네북케이터 · 법학도서관 안내</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>네북케이터 · 법학자료실</title>
+  <link rel="stylesheet" href="/usage-choice.css?v=1">
+  <script type="module" src="/usage-counter.js?v=1"></script>
+  <script type="module" src="/book-quest.js?v=20261230-usage-v1"></script>
+  <link rel="stylesheet" href="overview2.css?v=20261224-free-music-v2">
+  <link rel="stylesheet" href="/yu-world-sidebar.css?v=20261216-grid-neutrals-v1">
+  <link rel="stylesheet" href="/media-controls.css?v=20261224-corner-v3">
+</head>
+<body class="public-overview with-world-sidebar sidebar-collapsed" data-initial-view="free">
+  <div class="workspace" style="--world-sidebar-width:12px">
+    <aside class="sidebar">
+      <div class="sidebar-mobile-controls"><button id="mobileMenu" aria-expanded="false">☰ 메뉴 · 책 찾기</button></div>
+      <a class="sidebar-brand" href="/" aria-label="네북케이터 메인 화면">
+        <span class="sidebar-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg></span>
+        <span class="sidebar-brand-wordmark"><small>Yeungnam University Law Library</small><strong>네북케이터<span>.</span></strong></span>
+      </a>
+      <div id="sidebarScroll" class="sidebar-scroll">
+      <div class="slogan-block"><div class="section-label">The Research Quest Begins Here</div><h1 class="slogan-title"><span>Your Book.</span><span>My Mission</span></h1><button id="toggleCharacter" class="slogan-character-toggle" type="button" aria-keyshortcuts="C" aria-label="캐릭터 표시 또는 숨기기" aria-pressed="false" title="캐릭터 표시 또는 숨기기"><img class="slogan-portrait" src="soldier-face-sketch.png" alt="캐릭터"></button></div>
+      <div class="admin-only"><div class="section-label">표시할 개체</div>
+      <label class="toggle"><span><i class="key-shelf"></i>서가 · 전시서가</span><input type="checkbox" data-layer="shelf" checked></label>
+      <label class="toggle"><span><i class="key-furniture"></i>책상 · 의자 · 시설물</span><input type="checkbox" data-layer="furniture" checked></label>
+      <label class="toggle"><span><i class="key-architecture"></i>벽 · 유리 · 기둥 · 계단</span><input type="checkbox" data-layer="architecture" checked></label>
+      <label class="toggle"><span><i class="key-floor"></i>격자 마루</span><input type="checkbox" data-layer="floor" checked></label>
+      <div class="divider"></div>
+      </div><div class="book-mode-tabs" role="tablist" aria-label="도서 검색 방법"><button id="findBookTab" role="tab" aria-selected="true" aria-controls="findBookPanel" class="active">Book Quest</button><button id="aiNavigatorTab" role="tab" aria-selected="false" aria-controls="aiNavigatorPanel">AI Research</button></div><div id="findBookPanel" role="tabpanel"><div class="book-lookup-panel"><h2 class="book-title book-lookup-heading"><span id="bookLookupTitle">책 찾아보기</span><span id="bookSearchCount" class="book-search-count" role="status" aria-live="polite" aria-atomic="true" hidden></span></h2><div class="book-search"><span aria-hidden="true">⌕</span><input id="bookSearch" type="search" aria-label="서명, 저자, 출판사, 연도, ISBN, 등록번호 검색" placeholder="서명·저자·출판사·연도·ISBN·등록번호" autocomplete="off"></div><details id="bookAdvancedPanel" class="book-advanced" open><summary class="book-advanced-heading" aria-label="상세검색 메뉴 펼치기 또는 접기"><span aria-hidden="true"></span></summary><div class="book-advanced-fields"><label>서명<input id="bookSearchTitle" type="search" autocomplete="off"></label><label>저자<input id="bookSearchAuthor" type="search" autocomplete="off"></label><label>출판년도<input id="bookSearchYear" type="search" inputmode="numeric" placeholder="예: 2026" autocomplete="off"></label><label>ISBN<input id="bookSearchIsbn" type="search" inputmode="numeric" autocomplete="off"></label><label>출판사<input id="bookSearchPublisher" type="search" autocomplete="off"></label><label>등록번호<input id="bookSearchReg" type="search" placeholder="예: Y0123456" autocomplete="off"></label></div></details><div id="bookList" class="book-list" role="listbox" aria-label="소장자료 검색 결과"></div></div><section class="finder-action-panel" aria-labelledby="bookGuideHeading"><h2 id="bookGuideHeading" class="book-title">서가 길찾기</h2><div class="finder-view-modes"><nav class="views finder-view-grid" aria-label="이동 시점 선택">
+<button data-view="follow" aria-pressed="false">◉ 캐릭터 따라가기</button>
+<button data-view="walk" aria-pressed="false">↗ 걸어서 찾아가기</button>
+</nav></div><button id="navigateBook" class="primary book-navigate" disabled>선택한 책 찾아가기 ↗</button><details id="characterControlsDisclosure" class="finder-controls-disclosure"><summary aria-label="캐릭터 동작 메뉴 접기 또는 펼치기"><span aria-hidden="true"></span></summary><div class="animation-demo" aria-label="캐릭터 동작 선택"><div class="animation-buttons"><button data-character-animation="Idle" disabled>서 있기</button><button data-character-animation="Walk" disabled>걷기</button><button data-character-animation="Run" disabled>달리기</button></div></div></details><div id="bookStatus" class="book-status" role="status">캐릭터와 소장자료를 불러오는 중…</div></section></div><div id="aiNavigatorPanel" role="tabpanel" hidden><div class="ai-lookup-panel">
+          <details id="aiSearchControls" class="ai-search-controls" open>
+            <summary class="book-advanced-heading" aria-label="AI 리서치 검색 메뉴 펼치기 또는 접기"><span aria-hidden="true"></span></summary>
+            <h2 class="book-title">AI Research</h2><p class="hint book-hint">연구주제를 자연어로 입력하면 관련 책을 추천합니다.</p><label class="ai-topic-label" for="aiTopic">연구주제</label><textarea id="aiTopic" rows="6" maxlength="500" placeholder="예: 계약 체결 과정의 신의성실 원칙을 프랑스법과 독일법에서 비교하고 싶어"></textarea><button id="aiSearch" class="primary book-navigate">AI로 추천받기 ↗</button>
+          </details>
+          <div id="aiStatus" class="book-status" role="status" aria-live="polite"></div><div id="aiResults" class="ai-results"></div></div><section class="finder-action-panel" aria-labelledby="aiGuideHeading"><h2 id="aiGuideHeading" class="book-title">서가 길찾기</h2><div class="finder-view-modes"><nav class="views finder-view-grid" aria-label="AI 리서치 이동 시점 선택"><button data-view="follow" aria-pressed="false">◉ 캐릭터 따라가기</button><button data-view="walk" aria-pressed="false">↗ 걸어서 찾아가기</button></nav></div><button id="aiTour" class="primary book-navigate" disabled>추천 순서대로 찾아가기 ↗</button><details id="aiCharacterControlsDisclosure" class="finder-controls-disclosure"><summary aria-label="캐릭터 동작 메뉴 접기 또는 펼치기"><span aria-hidden="true"></span></summary><div class="animation-demo" aria-label="캐릭터 동작 선택"><div class="animation-buttons"><button data-character-animation="Idle" disabled>서 있기</button><button data-character-animation="Walk" disabled>걷기</button><button data-character-animation="Run" disabled>달리기</button></div></div></details></section></div><div class="admin-only"><div class="divider"></div><div class="section-label">개체 찾기</div>
+      <label class="search"><span>⌕</span><input id="objectSearch" type="search" placeholder="A01, 책상, 유리벽…" autocomplete="off"></label>
+      <select id="objectCategory" aria-label="개체 종류"><option value="all">전체 개체</option><option value="shelf">서가</option><option value="furniture">가구 · 시설물</option><option value="architecture">벽 · 기둥 · 창 · 계단</option></select>
+      <div id="objectList" class="object-list" role="listbox" aria-label="편집할 개체"></div>
+      <div class="layout-publication"><p id="publishStatus" role="status" aria-live="polite">배포된 배치를 확인하고 있습니다…</p><button id="loadPublished" disabled>배포된 배치 불러오기</button><button id="restorePublished" disabled>이전 배치로 복원·배포</button></div><div class="sidebar-actions"><button id="undo">↶ 되돌리기</button><button id="reset">도면 배치로 초기화</button></div>
+      <button id="load">저장한 배치 파일 열기</button><input id="loadFile" type="file" accept=".json,application/json" hidden>
+      <p class="aside-note">편집 내용은 임시 저장됩니다. 상단 ‘현재배치 배포’를 누르면 다른 브라우저에서도 같은 배치를 볼 수 있습니다.</p></div>
+      </div>
+      <div class="sidebar-footer">
+        <label class="language-switcher" for="languageSelect"><select id="languageSelect" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="zh">中文</option></select></label>
+        <a class="sidebar-demo-link" href="/demo" target="_blank" rel="noopener noreferrer" title="데모 1 · 전체 영상 (5분 24초)" aria-label="데모 1 · 전체 영상 (5분 24초) (새 탭)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.75 4.5 19.75 12 6.75 19.5Z" fill="none"/></svg>
+        </a>
+        <a class="sidebar-demo-link" href="/demo2" target="_blank" rel="noopener noreferrer" title="데모 2 · 숏버전 (4분 1초)" aria-label="데모 2 · 숏버전 (4분 1초) (새 탭)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5 12 12 2.5 19Z M12 5 21.5 12 12 19Z" fill="none"/></svg>
+        </a>
+        <button type="button" id="usageChoice" aria-label="이용 정보 설정" aria-haspopup="dialog"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 6v5c0 5 4 9 9 11 5-2 9-6 9-11V6zM8 12l3 3 5-6"/></svg></button>
+        <a class="admin-menu sidebar-admin-menu" href="/admin" aria-label="ADMIN" title="ADMIN"><span aria-hidden="true">⚙</span> ADMIN</a>
+      </div>
+      <div id="desktopSidebarHandle" class="desktop-sidebar-handle" role="separator" aria-orientation="vertical" aria-label="왼쪽 사이드바 펼치기" aria-controls="sidebarScroll" aria-valuemin="12" aria-valuemax="350" aria-valuenow="12" tabindex="0"></div>
+      <div id="noticeSidebarHandle" class="notice-sidebar-handle" role="separator" aria-orientation="vertical" aria-label="YU Campus Lounge 펼치기" aria-controls="noticeSidebarContent" aria-valuemin="12" aria-valuemax="350" aria-valuenow="12" tabindex="0"></div>
+      <div id="noticeSidebarContent" class="notice-sidebar-content" role="region" aria-label="YU Campus Lounge" hidden inert>
+        <div class="notice-masthead"><span class="notice-yu-mark" aria-hidden="true">YU</span><span><strong>Campus Lounge</strong><small>영남대학교 · 유학생 정보</small></span></div>
+        <a class="notice-brand" href="https://yu-student-notice-hub-2026.cherrysnail1024.chatgpt.site/" target="_blank" rel="noopener noreferrer" aria-label="YU Campus Lounge 홈페이지 열기">
+          <span class="notice-brand-kicker">A PLACE TO SETTLE IN, CONNECT &amp; GROW</span>
+          <strong>YU Campus<br>Lounge</strong>
+          <span class="notice-brand-subtitle">유학생 생활정보 라운지</span>
+          <span class="notice-brand-description">잠시 머물며, 나에게 필요한 캠퍼스 소식을 만나보세요.</span>
+        </a>
+        <div class="notice-summary-scroll">
+          <div class="notice-facts"><span><b>6</b> 교내 게시판</span><span><b>4</b> 지원 언어</span></div>
+          <p class="notice-section-kicker">MAKE YOURSELF AT HOME</p>
+          <h2 class="notice-summary-title">라운지에 오신 것을 환영해요.</h2>
+          <div class="notice-lounge-scene" role="img" aria-label="따뜻한 조명의 캠퍼스 라운지"></div>
+          <h3 class="notice-desk-title">안내 데스크</h3>
+          <p class="notice-topics-intro">관심 있는 안내판을 골라보세요.</p>
+          <div class="notice-topic-list" aria-label="공지 주제">
+            <span>장학금 · 학업</span><span>취업 · 인턴</span><span>비자 · 체류</span><span>학교생활 · 행사</span>
+          </div>
+        </div>
+        <a class="notice-open-link" href="https://yu-student-notice-hub-2026.cherrysnail1024.chatgpt.site/" target="_blank" rel="noopener noreferrer">YU Campus Lounge에서 공지 보기</a>
+      </div>
+    </aside>
+    <main>
+      <div id="viewport" data-camera="free" aria-label="법학자료실 3D 공간"><div id="loading" role="status">도면의 개체를 배치하고 있습니다…</div></div>
+      <div class="canvas-bottom"><nav class="explore-view-grid canvas-view-controls" aria-label="둘러보기"><button data-view="iso" class="view-icon-button" aria-label="조감도" title="조감도" aria-description="길게 누르면 360° 둘러보기"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(0 -.5)"><path d="M12 3 21 8.2v10.3l-9 5-9-5V8.2L12 3Zm-9 5.2 9 5.1 9-5.1m-9 5.1v10.2"/></g></svg></button><button data-view="top" class="view-icon-button" aria-label="드론뷰" title="드론뷰"><svg viewBox="0 0 28 24" aria-hidden="true"><g transform="translate(0 .7)"><ellipse cx="5" cy="5.5" rx="4" ry="2"/><ellipse cx="23" cy="5.5" rx="4" ry="2"/><ellipse cx="8" cy="15" rx="2.7" ry="1.4"/><ellipse cx="20" cy="15" rx="2.7" ry="1.4"/><path d="m7 7 5 4m9-4-5 4m-6 3 3-2m5 2-3-2"/><path d="M12 10h4v4h-4z" fill="currentColor"/><path d="M14 14v3"/><circle cx="14" cy="18" r="1.3" fill="currentColor"/></g></svg></button><button data-view="free" class="view-icon-button active" aria-pressed="true" aria-label="자유탐색" title="자유탐색"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path transform="translate(1 0)" d="M8.2 15.3c-.7 1.3-2.4 1.8-3.8 1.1-1.7-.9-2.1-3.2-1.3-5.7.7-2.4 2.1-3.7 3.5-3.2 1.7.6 2.5 3.6 1.9 6.1zM3.4 17.2l3.8 1-.4 1.6c-.6 2.2-3.8 1.5-3.6-.6z"/><path transform="translate(-1 0)" d="M15.8 9.8c-.7-2.4-.2-5 1.4-6.2 1.3-1 2.9-.1 3.7 2.3.8 2.4.3 5-1.2 6.1-1.4 1-3.2.2-3.9-2.2zm.3 2.8 3.8 1-.4 1.6c-.6 2.2-3.8 1.5-3.6-.6z"/></g></svg></button></nav><div id="freeLocationControl" class="free-location-control" hidden><button id="freeLocationToggle" type="button" class="free-location-toggle" aria-label="장소이동" aria-expanded="false" aria-controls="freeLocationMenu" title="장소이동"><span class="free-location-pin" aria-hidden="true"></span></button><div id="freeLocationMenu" class="free-location-menu" role="group" aria-label="자유탐색 장소 이동" hidden><button type="button" data-free-location="gate">1. 출입 게이트</button><button type="button" data-free-location="human">2. 인권자료실</button><button type="button" data-free-location="desk">3. 열람데스크</button><button type="button" data-free-location="denis">4. 데니스레비</button><button type="button" data-free-location="back" disabled>5. 이전 위치로</button></div></div><div class="capture-control"><button id="capture" type="button" aria-label="화면 저장, 길게 누르면 캐릭터와 무전" aria-keyshortcuts="Shift+Enter" aria-pressed="false" title="짧게 누르면 화면 저장 · 길게 누르면 캐릭터와 무전"><svg class="camera-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg><svg class="radio-active-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3V1.5M8 4h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M9 8h6m-6 3h6m-6 3h6M9 18h2m3 0h1"/></svg></button><div id="voiceDialogue" class="voice-dialogue" role="status" aria-live="polite" hidden></div></div></div>
+      <div id="walkPad" class="walk-pad" hidden><button data-move="forward">↑</button><div><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div></div>
+    </main>
+    <aside id="worldSidebar" class="world-sidebar is-collapsed" aria-label="오른쪽 정보 사이드바">
+      <div id="worldSidebarHandle" class="world-sidebar-handle world-sidebar-handle--world" role="separator" aria-orientation="vertical" aria-label="3D YU World 펼치기" aria-controls="worldSidebarContent" aria-valuemin="12" aria-valuemax="320" aria-valuenow="12" tabindex="0" title="3D YU World 펼치기 · 가장자리를 끌어 조절"></div>
+      <div id="worldSidebarContent" class="world-sidebar-content" hidden inert>
+        <a class="world-brand" href="https://tourmaline-monstera-f7b32f.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="3D YU World · 새 탭에서 열기">
+          <svg class="world-brand-orbit" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8"><circle cx="90" cy="90" r="68"/><ellipse cx="90" cy="90" rx="30" ry="68"/><ellipse cx="90" cy="90" rx="68" ry="24"/><path d="M22 90h136M34 51c30 19 82 19 112 0M34 129c30-19 82-19 112 0"/><ellipse cx="90" cy="90" rx="86" ry="42" transform="rotate(-35 90 90)" stroke-dasharray="2 7"/></g><g fill="currentColor"><circle cx="159" cy="45" r="2.5"/><circle cx="26" cy="137" r="2"/></g></svg>
+          <span class="world-brand-kicker">Global Campus · International Students</span>
+          <h2 class="world-brand-name">
+            <svg class="world-brand-wordmark" viewBox="0 24 436 88" role="img" aria-labelledby="worldLogoTitle">
+              <title id="worldLogoTitle">3D YU World</title>
+              <defs><filter id="worldWordmarkInk" x="0" y="24" width="436" height="88" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 5 0 -3"/><feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#ffc16c" flood-opacity=".7"/></filter></defs>
+              <image href="/yu-world-wordmark-reference.webp" width="436" height="2048" filter="url(#worldWordmarkInk)"/>
+            </svg>
+          </h2>
+        </a>
+        <h2 id="worldCountryTitle" class="world-country-title"><svg class="world-yu-mark" viewBox="0 0 84 46" width="33" height="18" aria-hidden="true"><defs><filter id="worldYuWhiteInk" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  5 0 0 0 -3"/></filter></defs><image href="/yu-country-heading-logo.webp" width="84" height="46" filter="url(#worldYuWhiteInk)"/></svg> 국가별 유학생 수</h2>
+        <div class="world-country-scroll" tabindex="0" role="region" aria-label="국가별 유학생 목록">
+          <ol class="world-country-list">
+              <li class="world-country-row world-country-leading"><span class="world-country-rank" aria-hidden="true">1</span><span class="world-country-name">중국</span><span class="world-country-track" aria-hidden="true"><span style="width:100.00000%"></span></span><span class="world-country-count">210<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row world-country-leading"><span class="world-country-rank" aria-hidden="true">2</span><span class="world-country-name">베트남</span><span class="world-country-track" aria-hidden="true"><span style="width:80.00000%"></span></span><span class="world-country-count">168<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">3</span><span class="world-country-name">몽골</span><span class="world-country-track" aria-hidden="true"><span style="width:7.61905%"></span></span><span class="world-country-count">16<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">4</span><span class="world-country-name">인도네시아</span><span class="world-country-track" aria-hidden="true"><span style="width:7.14286%"></span></span><span class="world-country-count">15<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">5</span><span class="world-country-name">말라위</span><span class="world-country-track" aria-hidden="true"><span style="width:4.76190%"></span></span><span class="world-country-count">10<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">6</span><span class="world-country-name">미얀마</span><span class="world-country-track" aria-hidden="true"><span style="width:3.33333%"></span></span><span class="world-country-count">7<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">7</span><span class="world-country-name">스리랑카</span><span class="world-country-track" aria-hidden="true"><span style="width:3.33333%"></span></span><span class="world-country-count">7<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">8</span><span class="world-country-name">가나</span><span class="world-country-track" aria-hidden="true"><span style="width:2.85714%"></span></span><span class="world-country-count">6<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">9</span><span class="world-country-name">키르기스스탄</span><span class="world-country-track" aria-hidden="true"><span style="width:2.38095%"></span></span><span class="world-country-count">5<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">10</span><span class="world-country-name">우즈베키스탄</span><span class="world-country-track" aria-hidden="true"><span style="width:2.38095%"></span></span><span class="world-country-count">5<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">11</span><span class="world-country-name">르완다</span><span class="world-country-track" aria-hidden="true"><span style="width:1.90476%"></span></span><span class="world-country-count">4<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">12</span><span class="world-country-name">시에라리온</span><span class="world-country-track" aria-hidden="true"><span style="width:1.90476%"></span></span><span class="world-country-count">4<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">13</span><span class="world-country-name">잠비아</span><span class="world-country-track" aria-hidden="true"><span style="width:1.90476%"></span></span><span class="world-country-count">4<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">14</span><span class="world-country-name">우간다</span><span class="world-country-track" aria-hidden="true"><span style="width:1.42857%"></span></span><span class="world-country-count">3<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">15</span><span class="world-country-name">짐바브웨</span><span class="world-country-track" aria-hidden="true"><span style="width:1.42857%"></span></span><span class="world-country-count">3<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">16</span><span class="world-country-name">캄보디아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">17</span><span class="world-country-name">이집트</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">18</span><span class="world-country-name">인도</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">19</span><span class="world-country-name">일본</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">20</span><span class="world-country-name">라이베리아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">21</span><span class="world-country-name">탄자니아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">22</span><span class="world-country-name">튀르키예</span><span class="world-country-track" aria-hidden="true"><span style="width:0.95238%"></span></span><span class="world-country-count">2<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">23</span><span class="world-country-name">방글라데시</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">24</span><span class="world-country-name">부탄</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">25</span><span class="world-country-name">중앙아프리카공화국</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">26</span><span class="world-country-name">에티오피아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">27</span><span class="world-country-name">독일</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">28</span><span class="world-country-name">기니</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">29</span><span class="world-country-name">이탈리아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">30</span><span class="world-country-name">케냐</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">31</span><span class="world-country-name">나미비아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">32</span><span class="world-country-name">네팔</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">33</span><span class="world-country-name">나이지리아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">34</span><span class="world-country-name">필리핀</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">35</span><span class="world-country-name">사우디아라비아</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">36</span><span class="world-country-name">동티모르</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">37</span><span class="world-country-name">트리니다드토바고</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">38</span><span class="world-country-name">튀니지</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+              <li class="world-country-row"><span class="world-country-rank" aria-hidden="true">39</span><span class="world-country-name">미국</span><span class="world-country-track" aria-hidden="true"><span style="width:0.47619%"></span></span><span class="world-country-count">1<span class="world-sr-only">명</span></span></li>
+          </ol>
+          <section class="world-new-country" aria-labelledby="worldNewCountryTitle">
+            <h3 id="worldNewCountryTitle">새 나라 · 가입 학생 (엑셀 통계 반영 전)</h3>
+            <div class="world-new-country-row"><span class="world-country-plus" aria-hidden="true">＋</span><span>프랑스 <span class="world-new-badge">NEW</span></span><span class="world-country-track" aria-hidden="true"></span><span class="world-enrolled">가입 학생 있음</span></div>
+          </section>
+        </div>
+        <footer class="world-sidebar-footer">
+          <p class="world-brand-description">세계 곳곳에서 온 친구들이 우리 캠퍼스에서 함께 공부하고 있어요.</p>
+        </footer>
+      </div>
+
+    </aside>
+    <section id="inspector" aria-label="선택한 개체 편집" hidden>
+      <div class="section-label">SELECTED OBJECT</div>
+      <h2 id="objectName">개체를 선택해 보세요</h2>
+      <p id="objectType">서가·가구·벽·시설물을 각각 수정할 수 있습니다.</p>
+      <div id="editFields" hidden>
+        <label>이름 <input id="nameInput" type="text" maxlength="100"></label>
+        <label>격자 가로 X <input id="gridX" type="number" step="0.01"></label>
+        <label>격자 세로 Y <input id="gridY" type="number" step="0.01"></label>
+        <label>가로 길이 <input id="length" type="number" step="0.01" min="0.1"> m</label>
+        <label>가로 길이 기준 <select id="lengthAnchor"><option value="center">가운데 · 양쪽 축소</option><option value="start">한쪽 끝 고정</option><option value="end">반대쪽 끝 고정</option></select></label>
+        <label>세로 길이(폭·깊이) <input id="width" type="number" step="0.01" min="0.1"> m</label>
+        <label>세로 길이 기준 <select id="widthAnchor"><option value="center">가운데 · 양쪽 축소</option><option value="start">한쪽 끝 고정</option><option value="end">반대쪽 끝 고정</option></select></label>
+        <label>높이 <input id="height" type="number" step="0.01" min="0"> m</label>
+        <label>수직 위치 (바닥 기준) <input id="baseLevel" type="number" step="0.01" min="-10" max="10"> m</label>
+        <label>회전 <input id="angle" type="number" step="1"> °</label>
+        <label id="opacityRow">투명도 <input id="opacity" type="number" step="0.05" min="0.05" max="1"></label>
+        <p class="keyboard-move-hint">개체 클릭 후 방향키로 이동<br>↑ 북쪽 · ↓ 남쪽 · ← 서쪽 · → 동쪽<br>기본 5cm · Shift 25cm · Alt 1cm<br>Alt+클릭: 겹친 시설물 차례로 선택<br>Ctrl/⌘+Z 또는 되돌리기로 이동 취소</p>
+        <div id="metricPosition" class="metric-position"></div>
+        <button id="apply" class="primary">변경 적용</button>
+        <div class="edit-actions"><button type="button" id="duplicate">복제</button><button type="button" id="remove">삭제</button></div>
+      </div>
+      <div class="summary"><div><b id="shelfCount">—</b><span>서가</span></div><div><b id="objectCount">—</b><span>편집 개체</span></div></div>
+    </section>
+  </div>
+  <div class="admin-only" hidden><button id="referenceBtn" type="button">평면도 보기</button><button id="publishLayout" type="button">현재배치 배포</button><button id="save" type="button">배치 파일 저장</button></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="referenceDialog"><div class="dialog-head"><b>법학자료실 서가 평면도</b><button id="closeReference">닫기 ✕</button></div><img src="plan2-reference.png" alt="69 × 52 격자가 표시된 법학자료실 원본 평면도"><p>북쪽이 위, 남쪽이 도서관 입구입니다.</p></dialog>
+  <script>
+    window.addEventListener('error',event=>{const loading=document.getElementById('loading');if(loading)loading.textContent=`3D 시작 오류: ${event.message||'모듈을 불러오지 못했습니다.'}`;});
+    window.addEventListener('unhandledrejection',event=>{const loading=document.getElementById('loading');if(loading)loading.textContent=`3D 시작 오류: ${event.reason?.message||'데이터를 불러오지 못했습니다.'}`;});
+  </script>
+  <script type="module" async src="/background-music.js?v=20261224-volume-all-v2"></script>
+  <script type="module" src="/yu-world-sidebar.js?v=20261219-free-whitepaper-v1"></script>
+  <script type="module" src="/left-sidebar.js?v=20261219-free-whitepaper-v1"></script>
+  <script type="module" src="overview2.js?v=20261230-usage-v1"></script>
+  <dialog id="usageInfo" aria-labelledby="usageTitle"><h2 id="usageTitle" data-word="0"></h2><p data-word="1"></p><label><input type="checkbox" id="allowUsage"><span data-word="2"></span></label><form method="dialog"><button data-word="3"></button></form></dialog>
+</body>
 </html>
+

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>YU 법학전문도서관 AX 인프라 테스트 베드 · 네북케이터</title>
+  <style>
+    :root{color-scheme:dark;background:#101821;color:#f7f8f9;font:16px system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;display:grid;grid-template-rows:auto minmax(260px,1fr) auto;height:100dvh;min-height:460px}
+    header{padding:.8rem clamp(1rem,3vw,2rem);background:linear-gradient(250deg,#193d77 0%,#193d77 40%,#15234a 60%,#15234a 100%)}
+    footer{background:#141f28;min-width:0}
+    header{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+    h1{display:flex;align-items:center;gap:.45em;min-width:0;font-size:clamp(1.12rem,2vw,1.5rem);margin:0;line-height:1.4}
+    .tour-yu-logo{display:block;color:#fff;background:transparent;flex:none;width:1.92em;height:1.05em;overflow:visible}
+    .tour-title{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+    #explore-help{margin:0;color:#c7d5da;font-size:.875rem}
+    #panorama{position:relative;overflow:hidden;background:#202a34;touch-action:none;outline:none}
+    #panorama:focus-visible{outline:3px solid #f47532;outline-offset:-3px}
+    #panorama canvas,#fallback{width:100%;height:100%;position:absolute;inset:0;display:block;object-fit:contain}
+    #panorama canvas{cursor:grab}#panorama canvas:active{cursor:grabbing}
+    #fallback{z-index:1}
+    #veil{position:absolute;inset:0;z-index:2;background:#141d25;opacity:0;pointer-events:none;transition:opacity .14s ease}
+    #veil.cover{opacity:1}
+    #status{z-index:4;position:absolute;top:1rem;left:1rem;margin:0;background:#141f28d9;padding:.5rem .8rem;border-radius:.5rem;pointer-events:none}
+    #status:empty,#fallback[hidden]{display:none}
+    .route{display:flex;align-items:center;justify-content:center;gap:.7rem;white-space:nowrap}
+    .route span{min-width:4.5rem;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+    button,select,a{font:inherit;color:inherit}
+    button,select{min-height:44px;border:1px solid #7e98a5;border-radius:.6rem;background:#21313d;padding:.4rem .8rem}
+    button:not(:disabled),select{cursor:pointer}
+    button:not(:disabled):hover,button:not(:disabled):focus-visible,select:focus-visible,a:focus-visible{background:#365467;outline:2px solid #f47532;outline-offset:2px}
+    button:disabled{opacity:.38}
+    .route button{border-radius:1rem;background:#294457}
+    #progress{position:absolute;z-index:3;bottom:0;left:0;height:3px;background:#f47532;transition:width .25s ease;pointer-events:none}
+    footer nav{display:flex;gap:.75rem;align-items:center;justify-content:center;flex-wrap:wrap;padding:.65rem clamp(1rem,3vw,2rem)}
+    #tourControls[hidden]{display:none}
+    #photo{max-width:100%;min-width:0}
+    .tour-footer-handle{display:flex;align-items:center;justify-content:center;width:100%;height:12px;min-height:12px;padding:0;border:0;border-radius:0;background:#f6f8fc;cursor:pointer}
+    .tour-footer-handle::before{content:"";width:42px;height:3px;border-radius:4px;background:#dfe4eb;transition:width .15s ease,background .15s ease}
+    .tour-footer-handle:hover,.tour-footer-handle:focus-visible{background:#f6f8fc;outline:none}
+    .tour-footer-handle:hover::before,.tour-footer-handle:focus-visible::before{width:58px;background:#8b9b80}
+    .tour-footer-handle:focus-visible{outline:2px solid #8b9b80;outline-offset:-2px}
+    footer a{text-underline-offset:.25em}
+    @media(max-width:580px){header{display:block;padding:.65rem 1rem}#explore-help{margin-top:.2rem;font-size:.875rem}footer nav{gap:.45rem;padding:.5rem}.tour-footer-handle{height:20px;min-height:20px}}
+    @media(prefers-reduced-motion:reduce){#veil,#progress,.tour-footer-handle::before{transition:none}}
+  </style>
+</head>
+<body>
+  <header><h1 aria-label="YU 법학전문도서관 AX 인프라 테스트 베드"><svg class="tour-yu-logo" viewBox="0 0 84 46" width="84" height="46" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M77 6L66 6L66 29L65 30L65 32L64 33L64 34L60 38L59 38L60 38L61 39L62 38L63 38L64 39L67 39L68 38L71 38L73 36L74 36L75 35L75 34L77 32L77 29L78 28L78 7Z M47 6L47 28L48 29L48 30L50 32L55 32L57 30L57 29L58 28L58 7L57 6Z M44 7L43 6L32 6L30 8L30 9L29 10L29 11L27 13L27 14L25 16L25 17L24 18L24 19L23 20L23 21L21 23L21 24L20 25L20 26L18 28L18 29L17 30L17 31L15 33L15 34L13 36L13 37L8 42L20 42L21 41L22 41L26 37L26 36L28 34L28 33L30 31L30 30L31 29L31 28L33 26L33 25L34 24L34 23L35 22L35 21L37 19L37 18L39 16L39 15L40 14L40 13L41 12L41 11L43 9L43 8Z M22 6L6 6L11 11L11 12L12 13L12 16L13 17L13 19L14 20L15 19L15 18L17 16L17 15L18 14L18 13L20 11L20 10L21 9L21 8L22 7Z"/></svg><span class="tour-title">법학전문도서관 AX 인프라 테스트 베드</span></h1><p id="explore-help">이 사이트는 영남대학교 외국인유학생들에게 도움이 되는 법률정보서비스를 효율적으로 제공하기 위해 제작한 AX인프라 테스트 베드입니다.</p></header>
+  <main tabindex="0" id="panorama" aria-label="인권자료실 360도 사진, 마우스와 키보드로 둘러보기">
+    <img id="fallback" hidden alt="">
+    <div id="veil" aria-hidden="true"></div>
+    <p id="status" role="status"></p>
+    <div id="progress" aria-hidden="true"></div>
+  </main>
+  <footer aria-label="둘러보기 제어 메뉴">
+    <button id="tourFooterToggle" class="tour-footer-handle" type="button" aria-label="하단 메뉴 펼치기" aria-expanded="false" aria-controls="tourControls" title="하단 메뉴 펼치기"></button>
+    <div id="tourControls" hidden><nav aria-label="사진 위치">
+    <div class="route" role="group" aria-label="촬영 지점 이동">
+      <button type="button" id="previous" aria-label="이전 촬영 지점">이전</button>
+      <span id="position" aria-live="polite">01 / 65</span>
+      <button type="button" id="next" aria-label="다음 촬영 지점">다음</button>
+    </div>
+      <select id="photo" aria-label="촬영 지점 선택"></select><a id="original" target="_blank" rel="noopener noreferrer">현재 사진 원본</a>
+    </nav></div>
+  </footer>
+  <script type="module" src="/human-rights-tour.js?v=ax-purpose-copy-v4"></script>
+</body>
+</html>

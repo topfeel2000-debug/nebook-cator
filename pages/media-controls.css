@@ -1,0 +1,21 @@
+/* Keep the two speakers and demo icon the same size, independent of the scene styles. */
+.admin-overview .sidebar-footer .background-music-toggle{margin-right:auto}
+.sidebar-footer .sidebar-demo-link,.background-music-toggle{display:inline-grid;place-items:center;flex:0 0 28px;width:28px;height:28px;min-height:0;padding:4px;border:0;background:transparent;color:var(--seed-muted,#8f8a80);border-radius:6px;cursor:pointer}
+.sidebar-footer :is(.sidebar-demo-link,.background-music-toggle):is(:hover,:focus-visible){color:var(--seed-accent,#8b9b80);background:#83807610}
+:is(.sidebar-footer .sidebar-demo-link,.background-music-toggle) svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.background-music-toggle .music-off{display:none}
+.background-music-toggle[aria-pressed="false"]:not([data-awaiting-gesture="true"]) .music-off{display:block}
+/* Only the finder sidebar controls the corner speaker, in every camera mode. */
+main > button.background-music-toggle{
+  display:none;position:fixed;left:0;bottom:0;z-index:6;margin:0;touch-action:manipulation;
+  border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;
+}
+main > .background-music-toggle:is(:hover,:focus-visible){color:var(--seed-accent,#8b9b80)}
+main > .background-music-toggle:focus-visible svg{stroke-width:2.5;color:var(--seed-focus)}
+@media(min-width:761px){
+  /* Follow the scene's edge as the left rail or the lounge changes width. */
+  .sidebar-collapsed main > .background-music-toggle{display:inline-grid;position:absolute}
+}
+@media(max-width:760px){
+  .sidebar:not(.expanded) + main > .background-music-toggle{display:inline-grid}
+}

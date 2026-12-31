@@ -1,6 +1,14 @@
-# vinext-starter
+# NeBookator · 영남대학교 법학전문도서관
 
-A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
+[Open the library](https://topfeel2000-debug.github.io/nebook-cator/)
+
+The active Pages entry is `pages/index.html`. Its visitor HTML, styles, JavaScript and 3D navigation code match the 30 December 2026 release of [NeBookator](https://www.nebookator.com/). The original React prototype remains in the repository for reference. It is excluded from the Pages artifact.
+
+Run `npm run build:pages` with Node 22.13 or newer. The build prepares `dist-pages/` for the repository prefix `/nebook-cator/` and checks the result. It downloads only the listed public assets from the production site and verifies each against `pages/assets.json`. To test with a local copy of those assets, set `NEBOOKATOR_PUBLIC_DIR` to the corresponding public directory. The deployment uses the existing GitHub Pages workflow on pushes to `main`.
+
+Book Quest and the layout loader read the live collection and published floor plan. Research and voice requests use the public visitor endpoints, with the same usage preferences as the main site. No application secrets are needed on Pages. Staff sign-in, uploads, statistics reports, video and the white paper stay on the main site. To refresh the static client, copy only the public visitor files from the same release, update asset checksums and rerun the build.
+
+## Original application and local development
 
 ## Prerequisites
 
@@ -117,14 +125,6 @@ Replace the filename with the pending migration and `DB` with your D1 binding na
 - `npm run db:generate`: generate Drizzle migrations after schema changes
 
 When using the Sites plugin, follow its skill instructions for installation, builds, and publishing. These npm commands remain available for standalone use.
-
-## GitHub Pages preview
-
-`npm run build:pages` creates a static preview in `dist-pages/` using the sample catalog. Pushes to `main` run `.github/workflows/pages.yml` to build and deploy that artifact. Set the repository's Pages deployment source to GitHub Actions.
-
-Catalog search and map navigation use local sample data in this preview. Inquiry submission and tracking and the administrator tools require the server and D1 database; connect the Cloudflare backend before relying on those features.
-
-The portable build runs Vinext directly without a host `timeout` command. The managed-linux build uses `scripts/build-verified.sh` and its existing `SITES_BUILD_TIMEOUT` setting.
 
 ## Learn More
 
