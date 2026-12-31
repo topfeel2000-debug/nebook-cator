@@ -87,6 +87,29 @@ async function checkServer() {
     assert.match(check.headers.get('access-control-allow-headers'),/content-type/i);
   }
   console.log('Public search, speech and usage preflights passed.');
+  // Verify real, anonymous POST handling as well as preflights. Empty requests
+  // must stop at input validation, before any model or speech generation.
+  const post=async (name,body)=>{
+    const response=await fetch(endpoint+name,{
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(20000),
+      headers:{Origin:pages,'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    assert.equal(response.headers.get('access-control-allow-origin'),pages,'POST origin '+name);
+    assert.equal(response.headers.get('access-control-allow-credentials'),null);
+    return response;
+  };
+  const command=await post('voice-guide',{utterance:'북퀘스트에서 민법 찾아줘',tab:'catalog',language:'ko'});
+  assert.equal(command.status,200);
+  const result=await command.json();
+  assert.equal(result.action,'catalog_search');
+  assert.equal(result.query,'민법');
+  for(const action of ['ai-navigator','voice-speech']){
+    const invalid=await post(action,{});
+    assert.equal(invalid.status,400,'Input validation for '+action+' returned '+invalid.status);
+    await invalid.body?.cancel();
+  }
+  console.log('Verified visitor POST responses for catalogue voice commands, research and speech validation.');
 }
 
 async function copyAsset([file,hash]) {
