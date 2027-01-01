@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, readdir, mkdir, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -16,8 +17,15 @@ const names = new Set([...files,...Object.keys(assets)]);
 const api = new Set(['book-location-data','layout','ai-navigator','voice-guide','voice-speech','usage']);
 const external = new Set(['admin','demo','demo2','whitepaper','yuaxcampus']);
 
-// Keep visitor source identical to the production files. Only resolve host-
-// dependent paths when publishing to the project subdirectory.
+// Only fixed references. Layout records can still supply law-library-vertical-sign.png.
+const compress = process.env.GITHUB_ACTIONS==='true' || process.env.PAGES_PACK_IMAGES==='1';
+const images = ['plan2-reference','monitor-228-library-home',
+  'book-purchase-guide-a3','foreign-student-library-guide-a3','automatic-door-emblem-white',
+  'accessible-entrance-sign','baegiwon-library-sign','yu-emblem-wall'].map(stem=>[stem+'.png',stem+'.webp']);
+// The portrait uses partial alpha. Keep PNG for identical browser compositing.
+images.push(['soldier-face-sketch.png','soldier-face-sketch-packed.png']);
+
+// Keep the production source intact. Rewrite only the published copy.
 function adapt(name, source) {
   if (name.endsWith('.json') || name.endsWith('.svg')) return source;
   let out = source.replace(/(["'\x60])\/(?!\/)([a-zA-Z0-9._/-]+)(?=["'\x60?])/g, (_,q,path)=>{
@@ -35,6 +43,15 @@ function adapt(name, source) {
   }
   if (name==='layout-publisher.js' || name==='usage-counter.js') {
     out=out.replaceAll("credentials:'same-origin'","credentials:'omit'");
+  }
+  if (compress) {
+    if (name==='index.html' || name==='plan2-meshes.js') {
+      for (const [from,to] of images) out=out.replaceAll(from,to);
+    }
+    // Refresh the import chain so cached modules don't ask for retired PNGs.
+    if (name==='index.html' || name==='overview2.js') {
+      out=out.replace(/((?:overview2|plan2-meshes)\.js\?v=[\w-]+)/g,'$1-webp');
+    }
   }
   return out;
 }
@@ -139,5 +156,19 @@ const queue=Object.entries(assets);
 await Promise.all(Array.from({length:6},async ()=>{
   while(queue.length) await copyAsset(queue.shift());
 }));
+if (compress) {
+  for (const [from,to] of images) assert.ok(assets[from] && !assets[to],from);
+  execFileSync('bash',['tools/pack-images/pack.sh',output,...images.flat()],{stdio:'inherit'});
+  let original=0, compressed=0;
+  for (const [from,to] of images) {
+    const src=join(output,from);
+    const png=await readFile(src), packed=await readFile(join(output,to));
+    assert.ok(packed.length < png.length,from);
+    original+=png.length;
+    compressed+=packed.length;
+    await rm(src);
+  }
+  console.log('Lossless images:',images.length,'original bytes:',original,'packed bytes:',compressed);
+}
 await writeFile(join(output,'.nojekyll'),'');
 console.log('Published client files:',files.length,'Verified public assets:',Object.keys(assets).length);

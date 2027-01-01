@@ -1,0 +1,11 @@
+namespace pack_images
+
+test "preserves dimensions and all channels, even behind transparent pixels" {
+    let src = image.Image { w: 2, h: 1, pixels: [99, 120, 180, 0, 6, 8, 9, 255] }
+    let webp = image.webp_encode(src)?
+    assert matches(src, webp)?
+    let changed = image.Image { w: 2, h: 1, pixels: [0, 0, 0, 0, 6, 8, 9, 255] }
+    assert !matches(changed, webp)?
+    let rotated = image.Image { w: 1, h: 2, pixels: [99, 120, 180, 0, 6, 8, 9, 255] }
+    assert !matches(rotated, webp)?
+}

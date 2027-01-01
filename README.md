@@ -8,6 +8,12 @@ Run `npm run build:pages` with Node 22.13 or newer. The build prepares `dist-pag
 
 Book Quest and the layout loader read the live collection and published floor plan. Research and voice requests use the public visitor endpoints, with the same usage preferences as the main site. No application secrets are needed on Pages. Staff sign-in, uploads, statistics reports, video and the white paper stay on the main site. To refresh the static client, copy only the public visitor files from the same release, update asset checksums and rerun the build.
 
+### Lossless images for Pages
+
+GitHub Actions runs [the Blood image packer](tools/pack-images/main.blood) after checking the source hashes. For eight fixed PNGs it compares the Blood and `cwebp -z 9 -exact` lossless WebP encodings. The semi-transparent character portrait uses Blood’s PNG encoder to preserve browser compositing. Blood decodes each output and verifies the dimensions and every RGBA byte before publishing. A mismatch without a smaller valid candidate fails the build. Layout-supplied image paths keep their original files. Only image URLs and module cache versions change in the client.
+
+The Linux runner downloads checksum-pinned Blood 0.0.30 and libwebp 1.5.0 into a temporary directory. The image package is pinned in [package.lock](tools/pack-images/package.lock). No compiler or encoder ships to the browser. For the equivalent local build, put these versions of `blood` and `cwebp` plus Clang on PATH, then run `PAGES_PACK_IMAGES=1 npm run build:pages` from Bash. The standard local preview still works with Node alone and uses the original PNGs.
+
 ## Original application and local development
 
 ## Prerequisites

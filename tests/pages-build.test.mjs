@@ -87,3 +87,40 @@ test('the fallback catalogue supports registration search and shelf placement',(
   assert.deepEqual([plan.grid.columns,plan.grid.rows],[69,52]);
   assert.ok(plan.entities.length>100);
 });
+
+test('static images use one verified version and keep the layout-provided sign',()=>{
+  const packed=process.env.GITHUB_ACTIONS==='true' || process.env.PAGES_PACK_IMAGES==='1';
+  const meshes=read('plan2-meshes.js');
+  for (const [code,images] of [
+    [html,['plan2-reference']],
+    [meshes,['monitor-228-library-home','book-purchase-guide-a3','foreign-student-library-guide-a3',
+      'automatic-door-emblem-white','accessible-entrance-sign','baegiwon-library-sign','yu-emblem-wall']]
+  ]) {
+    for (const image of images) {
+      const file=image+(packed?'.webp':'.png');
+      const old=image+(packed?'.png':'.webp');
+      assert.ok(code.includes(file) && !code.includes(old),file);
+      assert.ok(existsSync(join('dist-pages',file)) && !existsSync(join('dist-pages',old)),file);
+      if (packed) {
+        const data=readFileSync(join('dist-pages',file));
+        assert.equal(data.toString('ascii',0,4),'RIFF');
+        assert.equal(data.readUInt32LE(4)+8,data.length);
+        assert.equal(data.toString('ascii',8,16),'WEBPVP8L');
+      }
+    }
+  }
+  const portrait=packed?'soldier-face-sketch-packed.png':'soldier-face-sketch.png';
+  assert.ok(html.includes('src="'+portrait+'"'));
+  const png=readFileSync(join('dist-pages',portrait));
+  assert.equal(png.toString('ascii',1,4),'PNG');
+  assert.equal(png.readUInt32BE(16),1254);
+  assert.equal(png.readUInt32BE(20),1254);
+  if (packed) {
+    assert.ok(!existsSync('dist-pages/soldier-face-sketch.png'));
+    assert.match(html,/overview2\.js\?v=[\w-]+-webp"/);
+    assert.match(read('overview2.js'),/plan2-meshes\.js\?v=[\w-]+-webp'/);
+  }
+  assert.ok(meshes.includes(prefix+'law-library-vertical-sign.png'));
+  assert.ok(existsSync('dist-pages/law-library-vertical-sign.png'));
+  assert.ok(!readdirSync('dist-pages',{recursive:true}).some(name=>/\.(?:blood|candidate)$|(?:^|\/)(?:pack|cwebp)$/.test(name)));
+});

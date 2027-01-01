@@ -1,0 +1,5 @@
+Package {
+    name: "pack_images"
+    entry: "pack_images.main"
+    deps: [Dep { name: "image", source: .Blood }]
+}
